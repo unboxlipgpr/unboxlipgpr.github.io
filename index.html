@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Main Step: Edit below title -->
+    <title>Unboxing The Black-Box Physics-Informed Estimator Based on \newline Gaussian Process Regression for Robot Inverse Dynamics Identification</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="" />
+    <meta
+      name="keywords"
+      content="research papers, academic papers, AI research, robotics research, machine learning, published papers, scientific papers, academic journals"
+    />
+    
+    <link
+      rel="icon"
+      href="Assets/Favicon/icons8-research-color-16.png"
+      sizes="16x16"
+      type="image/png"
+    />
+    <link
+      rel="icon"
+      href="Assets/Favicon/icons8-research-color-32.png"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="icon"
+      href="Assets/Favicon/icons8-research-color-70.png"
+      sizes="70x70"
+      type="image/png"
+    />
+    <link
+      rel="icon"
+      href="Assets/Favicon/icons8-research-color-72.png"
+      sizes="72x72"
+      type="image/png"
+    />
+    <link
+      rel="icon"
+      href="Assets/Favicon/icons8-research-color-96.png"
+      sizes="96x96"
+      type="image/png"
+    />
+
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="#abstract">Abstract</a>
+      <a href="#6dof">6-DoF Experiment</a>
+      <button class="toggle-btn" onclick="toggleDarkMode()">
+        Toggle Dark Mode
+      </button>
+    </nav>
+
+    <div class="header">
+      <h1>Unboxing The <q>Black-Box Physics-Informed Estimator Based on Gaussian Process Regression for Robot Inverse Dynamics Identification</q></h1>
+      <div class="authors">
+        <p>
+          Author Names Omitted for Anonymous Review.
+        </p>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <a href="#" target="_blank">Paper</a>
+      <a href="#" target="_blank">Videos</a>
+      <a href="#" target="_blank">Code</a>
+      <a href="#bibtex">BibTex</a>
+    </div>
+
+    <div class="abstract" id="abstract">
+      <h2>Abstract</h2>
+      <p>Gaussian Processes (GP) are commonly used to learn dynamic models for high-performance robotic control. Recent physics-informed GP kernels, such as the Lagrangian-Inspired Polynomial (LIP) kernel, embed physics priors into their covariance functions, improving data efficiency. However, these kernels are typically treated as black boxes, making their sample complexity difficult to characterize. This letter revisits the LIP kernel from an explicit \emph{feature-space} viewpoint. We reveal its highly structured basis functions, explicitly connect it to classical parametric kernels, and establish theoretical limits on its capacity and sample complexity. Exploiting this structure, we derive two low-dimensional excitation scores, one for gravity and one for inertial/Coriolis terms, that can predict dataset quality prior to collecting measurements. Simulations on a 2-DoF manipulator and hardware experiments on a 2-DoF planar robot emulation using the Franka Emika Panda confirm that the scores strongly correlate with posterior accuracy and closed-loop tracking performance, enabling high quality models that generalise to unseen parts of the state space to be obtained from limited data.</p>
+    </div>
+
+    <div class="content-section" id="6dof">
+      <h2>6-DoF Experiment</h2>
+      <h3>Training Trajectories</h3>
+      You can unmute the video to hear the motor noise from the two training trajectories.
+      <div class="side-by-side-grid">
+        <div class="grid-item">
+          <video poster="" autoplay muted controls loop playsinline>
+            <source src="./Assets/videos/train_traj_6dof_sinelin.mp4" type="video/mp4">
+          </video>
+          <span class="slide-caption">SINELIN</span>
+        </div>
+
+        <div class="grid-item">
+          <video poster="" autoplay muted controls loop playsinline>
+            <source src="./Assets/videos/train_traj_6dof_figure8.mp4" type="video/mp4">
+          </video>
+          <span class="slide-caption">FIGURE8</span>
+        </div>
+      </div>
+      <h3>Phase plot of reference train trajectories versus reference test trajectory</h3>
+      We can see that the test trajectory is generally out-of-distribution compared to the train trajectory. This is to test how well the model can generalize.
+      <div class="single-image-container">
+        <img src="Assets/train_test_6dof.svg" alt="cover plot" />
+      </div>
+
+      <h3>Tracking performance on test trajectory</h3>
+      <div class="three-side-grid">
+        <div class="grid-item">
+          <video poster="" autoplay muted controls loop playsinline>
+            <source src="./Assets/videos/test_traj_6dof_sinelin.mp4" type="video/mp4">
+          </video>
+          <span class="slide-caption">SINELIN</span>
+        </div>
+
+        <div class="grid-item">
+          <video poster="" autoplay muted controls loop playsinline>
+            <source src="./Assets/videos/test_traj_6dof_reference.mp4" type="video/mp4">
+          </video>
+          <span class="slide-caption">REFERENCE</span>
+        </div>
+
+        <div class="grid-item">
+          <video poster="" autoplay muted controls loop playsinline>
+            <source src="./Assets/videos/test_traj_6dof_figure8.mp4" type="video/mp4">
+          </video>
+          <span class="slide-caption">FIGURE8</span>
+        </div>
+      </div>
+
+    <h3>Quantitative Results</h3>
+    The Position Mean Absolute Error (MAE) and Velocity MAE is obtained from experiment from the video above. We can see that the score correlate well with the performance (higher scores correlates to smaller tracking error). This indicates that the score can predict the posterior accuracy quite well.
+    <br>
+    <br>
+
+    <table class="borders-custom col-1-c col-2-c col-3-c col-4-c col-5-c col-6-c">
+        <caption>Score versus Tracking Performance</caption>
+        <colgroup>
+          <col class="border-left-thick border-right-thin">
+          <col class="border-right-thin">
+          <col class="border-right-thin">
+          <col class="border-right-thin">
+          <col class="border-right-thick">
+        </colgroup>
+        <tr class="border-top-thick border-bottom-thin">
+          <th></th>
+          <th>$\boldsymbol{s^{\mathcal{GV}}}$</th>
+          <th>$\boldsymbol{s^{\dot{q}, \ddot{q}}}$</th>
+          <th>Position MAE (rad)</th>
+          <th>Velocity MAE (rad/s)</th>
+        </tr>
+        <tr class="border-bottom-thin">
+          <th style="text-align:left">SINELIN</th>
+          <td>$4.5266$</td>
+          <td>$-10.6360$</td>
+          <td>$3.0195e-03$</td>
+          <td>$4.5279e-03$</td>
+        </tr>
+        <tr class="border-bottom-thick">
+          <th style="text-align:left">FIGURE8</th>
+          <td>$5.2129$</td>
+          <td>$-7.9001$</td>
+          <td>$7.9445e-05$</td>
+          <td>$4.8986e-04$</td>
+        </tr>
+      </table>
+    </div>
+
+    
+
+    <div class="footer">
+      <p>
+        Website template free to borrow from
+        <a
+          href="https://github.com/indramal/iNdra-GitHub-Page-Template-For-Resarch"
+          >here</a
+        >.
+      </p>
+    <button class="scrollUpBtn" id="scrollUpBtn" onclick="scrollToTop()">
+      ⬆
+    </button>
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'],],
+        },
+      }
+      const typeFaceToggle = document.getElementById('typeface-toggle')
+      const typeface = document.getElementById('typeface')
+      typeFaceToggle.addEventListener('click', () => {
+        document.body.classList.toggle('libertinus')
+        typeface.textContent = document.body.classList.contains('libertinus') ? 'Libertinus' : 'Latin Modern'
+      })
+
+      const darkModeToggle = document.getElementById('dark-mode-toggle')
+      darkModeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('latex-dark')
+      })
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
